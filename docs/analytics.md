@@ -2,7 +2,7 @@
 
 Dashboard: https://plausible.io/krypto-game.chummy-bard-6128.chatgpt.site
 
-Analytics is enabled only on the public production hostname, so local previews and automated unit tests do not pollute traffic. Player names, initials, card values, solutions, and browser-local game identifiers are never included. Counts cap at 100. No extra persistent visitor/session identifier is created by the game.
+Analytics is enabled on both verified public production hostnames (the original chummy-bard address and the current krypto-game.scott674727.chatgpt.site address), so local previews and automated unit tests do not pollute traffic. Player names, initials, card values, solutions, and browser-local game identifiers are never included. Counts cap at 100. No extra persistent visitor/session identifier is created by the game.
 
 ## Comparing decks
 

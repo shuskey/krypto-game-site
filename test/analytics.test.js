@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GameAnalytics, humanPlayerCount } from '../dist/analytics.js';
+import { GameAnalytics, humanPlayerCount, createAnalytics } from '../dist/analytics.js';
 const fixture = () => {
   const events = [];
   const analytics = new GameAnalytics((name, props, interactive) => events.push({ name, props, interactive }));
@@ -53,4 +53,23 @@ test('invalid deck/action values and blocked analytics cannot break gameplay', (
   a.handShown('name-or-private-data','initial',2); a.kingPressed('unknown'); assert.equal(e.length,0);
   const blocked = new GameAnalytics(() => { throw new Error('blocked'); });
   assert.doesNotThrow(() => { blocked.handShown('standard','initial',0); blocked.playerAdded(1); blocked.kingPressed('claim'); });
+});
+
+test('both verified public hostnames track to the existing analytics site; previews do not', () => {
+  const savedWindow = globalThis.window, savedDocument = globalThis.document;
+  try {
+    for (const hostname of ['krypto-game.chummy-bard-6128.chatgpt.site','krypto-game.scott674727.chatgpt.site','localhost','unrelated.example']) {
+      const events = [], scripts = [];
+      globalThis.window = { location: { hostname, search:'' }, plausible: (name, options) => events.push({name,options}) };
+      globalThis.document = { createElement: () => ({}), head: { append: script => scripts.push(script) } };
+      createAnalytics().handShown('standard','initial',0);
+      const production = hostname.endsWith('.chatgpt.site');
+      assert.equal(scripts.length, production ? 1 : 0);
+      assert.equal(events.length, production ? 4 : 0);
+      if (production) assert.equal(events[0].options.url,'https://krypto-game.chummy-bard-6128.chatgpt.site/deck/standard');
+    }
+  } finally {
+    if (savedWindow === undefined) delete globalThis.window; else globalThis.window = savedWindow;
+    if (savedDocument === undefined) delete globalThis.document; else globalThis.document = savedDocument;
+  }
 });

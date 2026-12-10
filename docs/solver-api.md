@@ -1,12 +1,12 @@
 # Krypto King solver API
 
-`POST https://krypto-game.chummy-bard-6128.chatgpt.site/api/krypto/solve`
+`POST https://krypto-game.scott674727.chatgpt.site/api/krypto/solve`
 
-Public, stateless JSON endpoint. No API key or browser session is required. Browser clients can call it cross-origin (CORS allows POST, OPTIONS and Content-Type). Calls do not change game scores, player names, cards, or the browser's Krypto King turn.
+Use this direct public hostname; the original chummy-bard hostname may redirect. Public, stateless JSON endpoint. No API key or browser session is required. Browser clients can call it cross-origin (CORS allows POST, OPTIONS and Content-Type). Calls do not change game scores, player names, cards, or the browser's Krypto King turn.
 
 ```bash
 curl --fail-with-body \
-  https://krypto-game.chummy-bard-6128.chatgpt.site/api/krypto/solve \
+  https://krypto-game.scott674727.chatgpt.site/api/krypto/solve \
   -H 'Content-Type: application/json' \
   -d '{"cards":[3,7,11,18,25],"target":42}'
 ```

@@ -94,7 +94,7 @@ Rules and deck reference: [Krypto on Wikipedia](https://en.wikipedia.org/wiki/Kr
 
 ## Sites deployment
 
-The public Site is https://krypto-game.chummy-bard-6128.chatgpt.site. The static files in `dist/` are deployed using the project configuration in `.openai/hosting.json`. Player names and scores stay in each visitor’s browser.
+The current public Site is https://krypto-game.scott674727.chatgpt.site (the original hostname redirects). The game assets and solver API are bundled into `dist/server/index.js` using the project configuration in `.openai/hosting.json`. Player names and scores stay in each visitor’s browser.
 
 
 ## Krypto King

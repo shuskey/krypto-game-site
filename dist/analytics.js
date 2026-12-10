@@ -1,6 +1,9 @@
 // Only aggregate game context is sent. No names, card values, solutions,
 // browser-storage identifiers, or game/session identifiers enter this module.
 const HOST = 'krypto-game.chummy-bard-6128.chatgpt.site';
+// Sites can migrate its public hostname. Preserve the existing Plausible site
+// and virtual-page URLs while accepting both verified aliases of this game.
+const SITE_HOSTS = new Set([HOST, 'krypto-game.scott674727.chatgpt.site']);
 const DECKS = new Set(['standard', 'primary']);
 const REASONS = new Set(['initial', 'resume', 'redeal', 'new-game', 'deck-change']);
 const count = n => Math.max(0, Math.min(100, Math.trunc(Number(n) || 0)));
@@ -40,7 +43,7 @@ export class GameAnalytics {
 }
 
 export function createAnalytics() {
-  if (typeof window === 'undefined' || window.location.hostname !== HOST) return new GameAnalytics();
+  if (typeof window === 'undefined' || !SITE_HOSTS.has(window.location.hostname)) return new GameAnalytics();
   try {
     window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
     window.plausible.init = window.plausible.init || function (options) { window.plausible.o = options || {}; };
