@@ -11,9 +11,10 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:report": "playwright show-report",
-    "build": "node --check dist/app.js && node --check dist/engine.js && node --check dist/solver.js && node --check dist/solver-worker.js && node --check dist/scoring.js && node --check dist/analytics.js"
+    "build": "node tools/build-site.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.1",
+    "esbuild": "0.28.2"
   }
 }

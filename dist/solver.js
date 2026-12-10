@@ -31,8 +31,16 @@ function* equationTrees(operands, whole) {
   }
 }
 
+export function validateSolverInput(hand, target, whole = true) {
+  if (!Array.isArray(hand) || hand.length !== 5 || !Array.from(hand).every(n => Number.isInteger(n) && n >= 1 && n <= 25)) throw new Error('cards must contain exactly five integers from 1 through 25.');
+  // Targets are objectives, not physical deck cards. The API can ask for 42
+  // without changing the search order or any arithmetic/intermediate rules.
+  if (!Number.isSafeInteger(target) || target < 1) throw new Error('target must be a positive safe integer (1 through 9007199254740991).');
+  if (typeof whole !== 'boolean') throw new Error('whole must be a boolean when provided.');
+}
+
 export function findSolution(hand, target, whole = true, excluded = []) {
-  if (!Array.isArray(hand) || hand.length !== 5 || !hand.every(n => Number.isInteger(n) && n >= 1 && n <= 25) || !Number.isInteger(target) || target < 1 || target > 25) throw new Error('The solver needs five cards and a target from 1–25.');
+  validateSolverInput(hand, target, whole);
   const skip = new Set(excluded);
   const cards = hand.map((n, i) => card(n, `c${i}`));
   let examined = 0, hasAny = false;

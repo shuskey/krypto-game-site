@@ -1,12 +1,12 @@
 # Krypto!
 
-A local, static multiplayer-at-one-table arithmetic card game. No install step or runtime dependencies required; Node.js 22 or newer is recommended.
+A multiplayer-at-one-table arithmetic card game with a public Krypto King solver API. Node.js 22 or newer is recommended. The game and local API have no runtime dependencies; tests and hosted bundling use development dependencies.
 
 ```sh
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. Run `npm test` for the arithmetic/deck tests, and `npm run build` for JavaScript syntax checks. The production-ready static files are in `dist/`; there is no compilation step. The development server listens only on the local computer.
+Open http://127.0.0.1:5173. Run `npm ci` once, then `npm test` for the game/API tests and `npm run build` to produce the server-backed Site bundle. The tracked game files remain in `dist/`; generated `dist/server/index.js` serves both those assets and the API. The development server listens only on the local computer.
 
 ## Learning Playwright
 
@@ -110,3 +110,10 @@ A light bulb on **Krypto King**, above **Redeal**, means a solution is cached. C
 ## Analytics
 
 Production uses Plausible for per-deck visits and viewing time, hands shown, Krypto King presses, human-player additions/counts, and validated wins. Player names and solutions are excluded. Local previews do not transmit analytics. See [the analytics guide](docs/analytics.md) for the dashboard link, event definitions, and average-hands formulas.
+
+
+## Public solver API
+
+`POST /api/krypto/solve` accepts exactly five card values and a target, and calls the same exact-rational solver used by Krypto King. Targets above 25 are supported, including 42. Invalid input returns an explicit error, distinct from a valid unsolvable hand. See [the API contract and curl examples](docs/solver-api.md).
+
+The existing Site is now server-backed: `.openai/hosting.json` retains its project ID and omits `static`, and the Worker embeds the existing game assets. `npm run build` creates the complete deployable output.
