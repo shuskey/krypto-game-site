@@ -24,9 +24,11 @@ curl --fail-with-body \
 
 | Field | Required | Accepted values |
 | --- | --- | --- |
-| `cards` | Yes | Exactly five JSON numbers, each an integer from 1 through 25. Duplicate values are separate cards. |
+| `cards` | Yes | Exactly five JSON numbers, each an integer from 1 through 99. Duplicate values are separate cards. |
 | `target` | Yes | One positive safe integer, 1 through 9,007,199,254,740,991. Targets can exceed the deck's 25-card value range. |
 | `whole` | No | Boolean, default `true`, matching the game's default mode. Set `false` to match a game with Whole numbers unchecked. |
+
+Card values outside 1–99 (including 0 and 100) are invalid. The game’s deck distributions remain unchanged; the expanded solver range is available to API callers. Targets still accept positive safe integers, including 99 and larger objectives.
 
 The body must be a JSON object with no additional fields. Strings such as `"7"`, decimals, nulls, missing fields, wrong array lengths, and unsafe integers return 400. Use `Content-Type: application/json`; a charset parameter is accepted. Bodies are limited to 4096 bytes, including streamed bodies.
 
@@ -40,7 +42,7 @@ The HTTP handler imports `findSolution` from **dist/solver.js**, the identical f
 - Division by zero is always rejected.
 - The solver returns the first legal exact answer in its existing deterministic search order. Equations use the game's fully parenthesized formatting and Unicode × and ÷ symbols.
 
-The shared validator previously limited targets to 1–25 because targets were drawn from a physical deck. Its target range has been extended for this API, including the requested target 42. Card validation and arithmetic/search rules remain the same. The game's normal deck deals still produce targets from their original deck ranges.
+The shared validator previously limited targets to 1–25 because targets were drawn from a physical deck. Its target range has been extended for this API, including the requested target 42. Card inputs now accept 1–99 inclusive; the arithmetic/search rules remain the same. The game's normal deck deals still produce targets from their original deck ranges.
 
 The API has no browser-round history: it returns the same first answer as Krypto King for a fresh hand with the same input order and mode. In an existing game, Krypto King may skip solutions that players already scored; the stateless API does not apply those browser-specific exclusions.
 
@@ -57,7 +59,7 @@ There is no `equation` on an unsolvable response. `solution_count` is intentiona
 Errors are JSON objects, never `solvable: false`:
 
 ```json
-{"error":{"code":"INVALID_INPUT","message":"cards must contain exactly five integers from 1 through 25."}}
+{"error":{"code":"INVALID_INPUT","message":"cards must contain exactly five integers from 1 through 99."}}
 ```
 
 | Status | Meaning |

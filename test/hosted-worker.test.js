@@ -13,6 +13,18 @@ test('the self-contained deployment serves the solver API', async () => {
   const result=await response.json(); assert.equal(result.solvable,true); assert.match(result.equation,/ = 42$/);
 });
 
+test('the deployed bundle accepts 99 and rejects 100 with the updated range error', async () => {
+  for (const value of [99,100]) {
+    const response = await worker.fetch(new Request('https://example.test/api/krypto/solve', {
+      method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cards:[value,26,26,1,1],target:99}),
+    }));
+    assert.equal(response.status,value === 99 ? 200 : 400);
+    const body=await response.json();
+    if (value === 99) assert.equal(body.solvable,true);
+    else assert.match(body.error.message,/1 through 99/);
+  }
+});
+
 test('deployed game assets retain exact bytes and browser-worker module URLs', async () => {
   for (const file of ['index.html','app.js','engine.js','solver.js','solver-worker.js','scoring.js','analytics.js','style.css','favicon.svg','assets/social-preview.png']) {
     const response = await worker.fetch(new Request(`https://example.test/${file}`));

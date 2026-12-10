@@ -30,7 +30,7 @@ test('API answers match the actual Krypto King worker in both rule modes', async
     import(${JSON.stringify(workerURL)}).then(() => parentPort.on('message', data => self.onmessage({ data })));
   `, { eval: true });
   try {
-    for (const input of [example, { ...example, whole: false }, { cards: [3,3,8,8,1], target: 24, whole: false }, { cards: [1,1,1,1,1], target: 25 }]) {
+    for (const input of [example, { ...example, whole: false }, { cards: [26,26,99,1,1], target: 99 }, { cards: [3,3,8,8,1], target: 24, whole: false }, { cards: [1,1,1,1,1], target: 25 }]) {
       const message = new Promise((resolve, reject) => { worker.once('message', resolve); worker.once('error', reject); });
       worker.postMessage({ hand: input.cards, target: input.target, whole: input.whole ?? true, round: 1 });
       const actualWorker = await message;
@@ -52,9 +52,22 @@ test('a proven unsolvable valid hand returns 200 false, with no equation', async
   assert.deepEqual(await response.json(), { solvable: false, ...input });
 });
 
+test('card values through 99 inclusive are accepted in both rule modes', async () => {
+  for (const whole of [true, false]) {
+    const input = { cards: [26,26,99,1,1], target: 99, whole };
+    const response = await handleSolve(request(input));
+    assert.equal(response.status,200);
+    const body = await response.json();
+    const expected = findSolution(input.cards,input.target,whole);
+    assert.equal(body.solvable,true);
+    assert.deepEqual(body.cards,input.cards);
+    assert.equal(body.equation,`${expression(expected.result.tree)} = 99`);
+  }
+});
+
 test('invalid inputs are 400 errors, never no-solution responses', async () => {
   for (const input of [null, [], 42, {}, { cards:[1,2,3,4] ,target:5 }, { cards:[1,2,3,4,5,6],target:5 },
-    { cards:[0,2,3,4,5],target:5 }, { cards:[26,2,3,4,5],target:5 }, { cards:[1.5,2,3,4,5],target:5 },
+    { cards:[0,2,3,4,5],target:5 }, { cards:[100,2,3,4,5],target:5 }, { cards:[-1,2,3,4,5],target:5 }, { cards:[1.5,2,3,4,5],target:5 },
     { cards:['1',2,3,4,5],target:5 }, { cards:[null,2,3,4,5],target:5 },
     { cards:[1,2,3,4,5] }, { ...example,target:null }, { ...example,target:'42' }, { ...example,target:0 },
     { ...example,target:-1 }, { ...example,target:42.0000000001 }, { ...example,target:Number.MAX_SAFE_INTEGER+1 },

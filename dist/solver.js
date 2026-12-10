@@ -32,7 +32,7 @@ function* equationTrees(operands, whole) {
 }
 
 export function validateSolverInput(hand, target, whole = true) {
-  if (!Array.isArray(hand) || hand.length !== 5 || !Array.from(hand).every(n => Number.isInteger(n) && n >= 1 && n <= 25)) throw new Error('cards must contain exactly five integers from 1 through 25.');
+  if (!Array.isArray(hand) || hand.length !== 5 || !Array.from(hand).every(n => Number.isInteger(n) && n >= 1 && n <= 99)) throw new Error('cards must contain exactly five integers from 1 through 99.');
   // Targets are objectives, not physical deck cards. The API can ask for 42
   // without changing the search order or any arithmetic/intermediate rules.
   if (!Number.isSafeInteger(target) || target < 1) throw new Error('target must be a positive safe integer (1 through 9007199254740991).');

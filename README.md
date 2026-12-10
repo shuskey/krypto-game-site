@@ -114,6 +114,6 @@ Production uses Plausible for per-deck visits and viewing time, hands shown, Kry
 
 ## Public solver API
 
-`POST /api/krypto/solve` accepts exactly five card values and a target, and calls the same exact-rational solver used by Krypto King. Targets above 25 are supported, including 42. Invalid input returns an explicit error, distinct from a valid unsolvable hand. See [the API contract and curl examples](docs/solver-api.md).
+`POST /api/krypto/solve` accepts exactly five integer card values from 1–99 and a target, and calls the same exact-rational solver used by Krypto King. Targets above 25 are supported, including 42. Invalid input returns an explicit error, distinct from a valid unsolvable hand. See [the API contract and curl examples](docs/solver-api.md).
 
 The existing Site is now server-backed: `.openai/hosting.json` retains its project ID and omits `static`, and the Worker embeds the existing game assets. `npm run build` creates the complete deployable output.
